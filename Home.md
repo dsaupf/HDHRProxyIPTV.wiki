@@ -1,8 +1,8 @@
-### Welcome to the HDHRProxyIPTV Wiki
+## Welcome to the HDHRProxyIPTV Wiki
 
 Please share your experience here.
 
-#### About it
+### About it
 
 This project is the first (and _only_ at time) server compatible at binary protocol level with the HDHomeRun® devices. It masquerades a physical HDHR tuner with a software emulator. It can provide access to real DVB-T/C/S transponders or IPTV streams (including TS files). However, another program is required to serve these TS streams. Any program that can provide MPEG-TS streaming over the HTTP protocol can be used as the TS server. But the stream that is served requires compliance with DVB standards. This means that at least the PAT & PMT tables need to be present and sent on a regular basis. All other MPEG-TS tables are optional depending on the client you are using.
 
