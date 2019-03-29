@@ -1,39 +1,20 @@
-Welcome to the HDHRProxyIPTV wiki!
+### Welcome to the HDHRProxyIPTV Wiki
 
-# If you like to run this HDHR emulator in Linux:
+Please share your experience here.
 
-- It runs without troubles with WINE (the only requirement is the “oledgl.dll”).
-- You can use the “xpra” tool for starting a virtual X11 server, and run WINE inside this graphical environment.
-- Then you can use WINE for running this software.
-- It be more simple if you use a x32 Linux instead of x64.
+#### About it
 
-**In a Debian 8 i386:**
+This project is the first (and _only_ at time) server compatible at binary protocol level with the HDHomeRun® devices. It masquerades a physical HDHR tuner with a software emulator. It can provide access to real DVB-T/C/S transponders or IPTV streams (including TS files). However, another program is required to serve these TS streams. Any program that can provide MPEG-TS streaming over the HTTP protocol can be used as the TS server. But the stream that is served requires compliance with DVB standards. This means that at least the PAT & PMT tables need to be present and sent on a regular basis. All other MPEG-TS tables are optional depending on the client you are using.
 
-Install packages:
+This is a work in progress list of some of the HDHDProxyIPTV-compatible TS servers:
 
-`# apt-get install wine, wine-bin`
+* [Minisatip](http://github.com/catalinii/minisatip): MPTS compatible with external filtering; SPTS of any type. Sources can be local DVB tuners or remote SAT>IP servers. (_recommended_)
+* [udpxy](http://sourceforge.net/projects/udpxy/): MPTS compatible only with internal filtering; SPTS of any type. Sources can be UDP multicast streams (IPTV).
+* [UDP-to-HTTP proxy](http://borpas.info/utils): MPTS compatible only with internal filtering; SPTS of any type. Sources can be UDP multicast streams (IPTV).
+* [TVHeadEnd](https://tvheadend.org/): MPTS compatible only with internal filtering; SPTS of any type. Sources can be local DVB tuners, SAT>IP servers, HDHR servers, UDP/RTP multicast streams (IPTV), HTTP/HLS streams (IPTV), File sources.
 
-`# apt-get install xvfb, x11vnc, fluxbox`
-
-`# apt-get install xpra`
+Note: If you want to use the most powerful configuration, use a TVHeadEnd server to manage all your sources and export them with the SAT>IP server functionality. Then interpose a Minisatip server to connect to the TVHeadEnd server via the SAT>IP client functionality. And finally configure the HDHRProxyIPTV to feed the data from the Minisatip server using the HTTP protocol. With this environment you can use both SPTS and MPTS with external filtering enabled.
 
 
-Start the virtual X11 session:
-
-`# xpra --no-mdns start :100`
-
-Configure your WINE environment (
-http://www.winehq.org/docs/wineusr-guide/config-wine-main ):
-
-`# DISPLAY=:100 winecfg`
-
-(to see the virtual X11 session: `# xpra attach :100` )
-
-Run the emulator:
-
-`# DISPLAY=:100 nice -n 10 wine /$wine-path/drive_c/HDHR/HDHRProxyIPTV.exe`
 
 
-If you configure the HDHR emulator for auto-starting it, then you don’t need to open the X11 session. You can execute all commands via the command line.
-
-Enjoy!
